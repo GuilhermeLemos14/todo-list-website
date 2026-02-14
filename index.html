@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>To-Do List</title>
+		<link rel="stylesheet" href="./style/style.css" />
+		<script src="./src/main.js" defer></script>
+	</head>
+	<body>
+		<header>
+			<h1>To-Do List</h1>
+		</header>
+		<div id="main-content">
+			<div class="page">
+				<h2>My To-Do List</h2>
+				<div aria-live="polite" id="todo-list">
+					<!-- The tasks go here -->
+				</div>
+				<input
+					aria-controls="todo-list"
+					type="button"
+					value="Limpar lista"
+					id="clear-btn"
+					disabled />
+				<input
+					aria-controls="todo-list"
+					type="button"
+					value="Concluir tarefa"
+					id="status-btn"
+					class="need-option"
+					title="Selecione uma tarefa para concluí-la"
+					disabled />
+				<input
+					aria-controls="todo-list"
+					type="button"
+					value="Excluir tarefa"
+					id="remove-btn"
+					class="need-option"
+					title="Selecione uma tarefa para removê-la"
+					disabled />
+			</div>
+			<div class="page">
+				<div id="create-page">
+					<h2>Criar Tarefa</h2>
+					<!-- Simple task creator -->
+					<input
+						name="title-name"
+						id="title-name"
+						placeholder="Título da Tarefa" />
+					<input
+						aria-controls="todo-list"
+						type="button"
+						value="Criar tarefa"
+						id="create-btn"
+						title="Criar uma nova tarefa e adicionar à lista" />
+				</div>
+				<div id="data-page">
+					<h2>Salvar To-Do List</h2>
+					<input
+						type="button"
+						value="Importar To-Do List"
+						id="import-btn"
+						title="Importar para arquivo JSON" />
+					<input
+						type="button"
+						value="Exportar To-Do List"
+						id="export-btn"
+						title="Exportar para arquivo JSON" />
+				</div>
+			</div>
+		</div>
+		<!-- Hidden elements -->
+		<input
+			type="file"
+			name="file-import"
+			id="file-import"
+			accept=".json"
+			hidden />
+		<a href="" id="file-export" hidden></a>
+
+		<!-- Sound effects -->
+		<audio src="./assets/save.wav" id="sfx-save" hidden></audio>
+		<audio src="./assets/select.wav" id="sfx-select" hidden></audio>
+		<audio src="./assets/delete.wav" id="sfx-delete" hidden></audio>
+	</body>
+</html>
